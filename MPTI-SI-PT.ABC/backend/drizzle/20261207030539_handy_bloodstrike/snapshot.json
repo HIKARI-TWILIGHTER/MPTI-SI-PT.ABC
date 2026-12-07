@@ -1,0 +1,1362 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "id": "6cf90cd1-abc5-4c93-9f06-ee97d63f4802",
+  "prevIds": [
+    "00000000-0000-0000-0000-000000000000"
+  ],
+  "ddl": [
+    {
+      "name": "anggota_wawancara",
+      "entityType": "tables"
+    },
+    {
+      "name": "calon_pegawai",
+      "entityType": "tables"
+    },
+    {
+      "name": "dokumen_tambahan",
+      "entityType": "tables"
+    },
+    {
+      "name": "hasil_ujian",
+      "entityType": "tables"
+    },
+    {
+      "name": "hasil_wawancara",
+      "entityType": "tables"
+    },
+    {
+      "name": "kandidat_pemecatan",
+      "entityType": "tables"
+    },
+    {
+      "name": "kredensial_ujian",
+      "entityType": "tables"
+    },
+    {
+      "name": "lampiran_pegawai",
+      "entityType": "tables"
+    },
+    {
+      "name": "pegawai",
+      "entityType": "tables"
+    },
+    {
+      "name": "pegawai_lalu",
+      "entityType": "tables"
+    },
+    {
+      "name": "pewawancara",
+      "entityType": "tables"
+    },
+    {
+      "name": "sesi_wawancara",
+      "entityType": "tables"
+    },
+    {
+      "name": "sk_pegawai_baru",
+      "entityType": "tables"
+    },
+    {
+      "name": "sk_pemecatan",
+      "entityType": "tables"
+    },
+    {
+      "name": "tawaran_kenaikan_jabatan",
+      "entityType": "tables"
+    },
+    {
+      "name": "verifikasi_calon",
+      "entityType": "tables"
+    },
+    {
+      "table": "anggota_wawancara",
+      "name": "id_sesi",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "anggota_wawancara",
+      "name": "nik",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "calon_pegawai",
+      "name": "nik",
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "calon_pegawai",
+      "name": "nama_lengkap",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "calon_pegawai",
+      "name": "email",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "calon_pegawai",
+      "name": "no_hp",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "calon_pegawai",
+      "name": "posisi_pilihan",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "calon_pegawai",
+      "name": "unggah_ktp",
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "calon_pegawai",
+      "name": "unggah_ijazah",
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "calon_pegawai",
+      "name": "unggah_cv",
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "calon_pegawai",
+      "name": "unggah_surat_lamaran",
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "dokumen_tambahan",
+      "name": "nik",
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "dokumen_tambahan",
+      "name": "unggah_kk",
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "dokumen_tambahan",
+      "name": "no_rekening",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "dokumen_tambahan",
+      "name": "nama_bank",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "dokumen_tambahan",
+      "name": "npwp",
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "hasil_ujian",
+      "name": "nomor_peserta",
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "hasil_ujian",
+      "name": "nik",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "hasil_ujian",
+      "name": "nilai",
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "hasil_ujian",
+      "name": "status_seleksi",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": "'Menunggu'",
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "hasil_wawancara",
+      "name": "id_sesi",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "hasil_wawancara",
+      "name": "nik_peserta",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "hasil_wawancara",
+      "name": "nip_pewawancara",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "hasil_wawancara",
+      "name": "transkrip",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "hasil_wawancara",
+      "name": "catatan_pewawancara",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "hasil_wawancara",
+      "name": "nilai",
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "hasil_wawancara",
+      "name": "keputusan",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "kandidat_pemecatan",
+      "name": "nip",
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "kandidat_pemecatan",
+      "name": "skor_kinerja",
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "kandidat_pemecatan",
+      "name": "bulan_di_bawah",
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "kandidat_pemecatan",
+      "name": "catatan",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "kandidat_pemecatan",
+      "name": "keputusan_atasan",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "kredensial_ujian",
+      "name": "nomor_peserta",
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "kredensial_ujian",
+      "name": "nik",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "kredensial_ujian",
+      "name": "password",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "lampiran_pegawai",
+      "name": "nip",
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "lampiran_pegawai",
+      "name": "unggah_ktp",
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "lampiran_pegawai",
+      "name": "unggah_kk",
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "lampiran_pegawai",
+      "name": "unggah_ijazah",
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "pegawai",
+      "name": "nip",
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "pegawai",
+      "name": "nik",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "pegawai",
+      "name": "nama",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "pegawai",
+      "name": "jenis_kelamin",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "pegawai",
+      "name": "tanggal_lahir",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "pegawai",
+      "name": "status_pernikahan",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "pegawai",
+      "name": "kk",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "pegawai",
+      "name": "pendidikan_terakhir",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "pegawai",
+      "name": "jabatan",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "pegawai",
+      "name": "tanggal_masuk",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "pegawai",
+      "name": "password",
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "pegawai_lalu",
+      "name": "nip",
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "pegawai_lalu",
+      "name": "nik",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "pegawai_lalu",
+      "name": "nama",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "pegawai_lalu",
+      "name": "tanggal_masuk",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "pegawai_lalu",
+      "name": "jabatan_terakhir",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "pegawai_lalu",
+      "name": "alasan_pemecatan",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "pegawai_lalu",
+      "name": "tanggal_pemecatan",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "pewawancara",
+      "name": "id_sesi",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "pewawancara",
+      "name": "nip",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "sesi_wawancara",
+      "name": "id_sesi",
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "sesi_wawancara",
+      "name": "nama",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "sesi_wawancara",
+      "name": "tanggal",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "sesi_wawancara",
+      "name": "jam_mulai",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "sesi_wawancara",
+      "name": "jam_selesai",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "sesi_wawancara",
+      "name": "tautan",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "sesi_wawancara",
+      "name": "kapasitas",
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "sk_pegawai_baru",
+      "name": "nomor_sk",
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "sk_pegawai_baru",
+      "name": "nik",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "sk_pegawai_baru",
+      "name": "nip",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "sk_pegawai_baru",
+      "name": "nama_pegawai",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "sk_pegawai_baru",
+      "name": "jabatan",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "sk_pegawai_baru",
+      "name": "gaji_pokok",
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "sk_pegawai_baru",
+      "name": "tanggal_mulai",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "sk_pegawai_baru",
+      "name": "status_validasi",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": "'Menunggu'",
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "sk_pemecatan",
+      "name": "id_sk",
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "sk_pemecatan",
+      "name": "nip",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "sk_pemecatan",
+      "name": "tanggal_dibuat",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "sk_pemecatan",
+      "name": "tanggal_efektif",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "sk_pemecatan",
+      "name": "tenggat_tanggapan",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "sk_pemecatan",
+      "name": "alasan",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "tawaran_kenaikan_jabatan",
+      "name": "nip",
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "tawaran_kenaikan_jabatan",
+      "name": "jabatan_sekarang",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "tawaran_kenaikan_jabatan",
+      "name": "jabatan_tawaran",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "tawaran_kenaikan_jabatan",
+      "name": "batas_konfirmasi",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "tawaran_kenaikan_jabatan",
+      "name": "tanggal_efektif",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "tawaran_kenaikan_jabatan",
+      "name": "gaji_pokok_baru",
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "tawaran_kenaikan_jabatan",
+      "name": "status_persetujuan",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": "'Menunggu'",
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "tawaran_kenaikan_jabatan",
+      "name": "alasan_persetujuan",
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "tawaran_kenaikan_jabatan",
+      "name": "validasi",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": "'Menunggu'",
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "tawaran_kenaikan_jabatan",
+      "name": "catatan_validasi",
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "verifikasi_calon",
+      "name": "nik",
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "verifikasi_calon",
+      "name": "ada_ktp",
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": "true",
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "verifikasi_calon",
+      "name": "ada_ijazah",
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": "true",
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "verifikasi_calon",
+      "name": "ada_cv",
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": "true",
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "verifikasi_calon",
+      "name": "ada_surat_lamaran",
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": "true",
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "verifikasi_calon",
+      "name": "status_verifikasi",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": "'Menunggu'",
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "anggota_wawancara",
+      "name": "fk_anggota_wawancara_id_sesi_sesi_wawancara_id_sesi_fk",
+      "columns": [
+        "id_sesi"
+      ],
+      "tableTo": "sesi_wawancara",
+      "columnsTo": [
+        "id_sesi"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "nameExplicit": false,
+      "entityType": "fks"
+    },
+    {
+      "table": "anggota_wawancara",
+      "name": "fk_anggota_wawancara_nik_calon_pegawai_nik_fk",
+      "columns": [
+        "nik"
+      ],
+      "tableTo": "calon_pegawai",
+      "columnsTo": [
+        "nik"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "nameExplicit": false,
+      "entityType": "fks"
+    },
+    {
+      "table": "dokumen_tambahan",
+      "name": "fk_dokumen_tambahan_nik_calon_pegawai_nik_fk",
+      "columns": [
+        "nik"
+      ],
+      "tableTo": "calon_pegawai",
+      "columnsTo": [
+        "nik"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "nameExplicit": false,
+      "entityType": "fks"
+    },
+    {
+      "table": "hasil_ujian",
+      "name": "fk_hasil_ujian_nik_calon_pegawai_nik_fk",
+      "columns": [
+        "nik"
+      ],
+      "tableTo": "calon_pegawai",
+      "columnsTo": [
+        "nik"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "nameExplicit": false,
+      "entityType": "fks"
+    },
+    {
+      "table": "hasil_wawancara",
+      "name": "fk_hasil_wawancara_id_sesi_sesi_wawancara_id_sesi_fk",
+      "columns": [
+        "id_sesi"
+      ],
+      "tableTo": "sesi_wawancara",
+      "columnsTo": [
+        "id_sesi"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "nameExplicit": false,
+      "entityType": "fks"
+    },
+    {
+      "table": "hasil_wawancara",
+      "name": "fk_hasil_wawancara_nik_peserta_calon_pegawai_nik_fk",
+      "columns": [
+        "nik_peserta"
+      ],
+      "tableTo": "calon_pegawai",
+      "columnsTo": [
+        "nik"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "nameExplicit": false,
+      "entityType": "fks"
+    },
+    {
+      "table": "kandidat_pemecatan",
+      "name": "fk_kandidat_pemecatan_nip_pegawai_nip_fk",
+      "columns": [
+        "nip"
+      ],
+      "tableTo": "pegawai",
+      "columnsTo": [
+        "nip"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "nameExplicit": false,
+      "entityType": "fks"
+    },
+    {
+      "table": "kredensial_ujian",
+      "name": "fk_kredensial_ujian_nik_calon_pegawai_nik_fk",
+      "columns": [
+        "nik"
+      ],
+      "tableTo": "calon_pegawai",
+      "columnsTo": [
+        "nik"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "nameExplicit": false,
+      "entityType": "fks"
+    },
+    {
+      "table": "lampiran_pegawai",
+      "name": "fk_lampiran_pegawai_nip_pegawai_nip_fk",
+      "columns": [
+        "nip"
+      ],
+      "tableTo": "pegawai",
+      "columnsTo": [
+        "nip"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "nameExplicit": false,
+      "entityType": "fks"
+    },
+    {
+      "table": "pewawancara",
+      "name": "fk_pewawancara_id_sesi_sesi_wawancara_id_sesi_fk",
+      "columns": [
+        "id_sesi"
+      ],
+      "tableTo": "sesi_wawancara",
+      "columnsTo": [
+        "id_sesi"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "nameExplicit": false,
+      "entityType": "fks"
+    },
+    {
+      "table": "tawaran_kenaikan_jabatan",
+      "name": "fk_tawaran_kenaikan_jabatan_nip_pegawai_nip_fk",
+      "columns": [
+        "nip"
+      ],
+      "tableTo": "pegawai",
+      "columnsTo": [
+        "nip"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "nameExplicit": false,
+      "entityType": "fks"
+    },
+    {
+      "table": "verifikasi_calon",
+      "name": "fk_verifikasi_calon_nik_calon_pegawai_nik_fk",
+      "columns": [
+        "nik"
+      ],
+      "tableTo": "calon_pegawai",
+      "columnsTo": [
+        "nik"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "nameExplicit": false,
+      "entityType": "fks"
+    },
+    {
+      "table": "anggota_wawancara",
+      "name": "anggota_wawancara_pk",
+      "columns": [
+        "id_sesi",
+        "nik"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "table": "hasil_wawancara",
+      "name": "hasil_wawancara_pk",
+      "columns": [
+        "id_sesi",
+        "nik_peserta"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "table": "pewawancara",
+      "name": "pewawancara_pk",
+      "columns": [
+        "id_sesi",
+        "nip"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "table": "calon_pegawai",
+      "name": "calon_pegawai_pk",
+      "columns": [
+        "nik"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "table": "dokumen_tambahan",
+      "name": "dokumen_tambahan_pk",
+      "columns": [
+        "nik"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "table": "hasil_ujian",
+      "name": "hasil_ujian_pk",
+      "columns": [
+        "nomor_peserta"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "table": "kandidat_pemecatan",
+      "name": "kandidat_pemecatan_pk",
+      "columns": [
+        "nip"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "table": "kredensial_ujian",
+      "name": "kredensial_ujian_pk",
+      "columns": [
+        "nomor_peserta"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "table": "lampiran_pegawai",
+      "name": "lampiran_pegawai_pk",
+      "columns": [
+        "nip"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "table": "pegawai",
+      "name": "pegawai_pk",
+      "columns": [
+        "nip"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "table": "pegawai_lalu",
+      "name": "pegawai_lalu_pk",
+      "columns": [
+        "nip"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "table": "sesi_wawancara",
+      "name": "sesi_wawancara_pk",
+      "columns": [
+        "id_sesi"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "table": "sk_pegawai_baru",
+      "name": "sk_pegawai_baru_pk",
+      "columns": [
+        "nomor_sk"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "table": "sk_pemecatan",
+      "name": "sk_pemecatan_pk",
+      "columns": [
+        "id_sk"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "table": "tawaran_kenaikan_jabatan",
+      "name": "tawaran_kenaikan_jabatan_pk",
+      "columns": [
+        "nip"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "table": "verifikasi_calon",
+      "name": "verifikasi_calon_pk",
+      "columns": [
+        "nik"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    }
+  ],
+  "renames": []
+}
