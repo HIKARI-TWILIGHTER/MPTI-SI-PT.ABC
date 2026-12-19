@@ -10,12 +10,10 @@ import SesiWawancaraPage from './pages/lowongan/SesiWawancaraPage';
 import SeleksiWawancaraPage from './pages/lowongan/SeleksiWawancaraPage';
 import DaftarUlangPage from './pages/lowongan/DaftarUlangPage';
 import ValidasiSKPage from './pages/lowongan/ValidasiSKPage';
-import KonfirmasiKenaikanPage from './pages/kenaikan-jabatan/KonfirmasiPage';
-import RekapKenaikanPage from './pages/kenaikan-jabatan/RekapPage';
-import ValidasiSKKenaikanPage from './pages/kenaikan-jabatan/ValidasiSKKenaikanPage';
-import AnalisisPage from './pages/pemecatan/AnalisisPage';
-import EarlyNoticePage from './pages/pemecatan/EarlyNoticePage';
-import ProsesPemecatanPage from './pages/pemecatan/ProsesPemecatanPage';
+import KonfirmasiKenaikanPage from './pages/kenaikan-golongan/KonfirmasiPage';
+import RekapKenaikanPage from './pages/kenaikan-golongan/RekapPage';
+import ValidasiSKKenaikanPage from './pages/kenaikan-golongan/ValidasiSKKenaikanPage';
+
 
 function NotFound() {
   return (
@@ -47,16 +45,13 @@ export default function App() {
             <Route path="/lowongan/validasi-sk" element={<ValidasiSKPage />} />
 
             {/* Karyawan */}
-            <Route path="/kenaikan-jabatan/konfirmasi" element={<KonfirmasiKenaikanPage />} />
+            <Route path="/kenaikan-golongan/konfirmasi" element={<KonfirmasiKenaikanPage />} />
 
             {/* HRD - Kenaikan Jabatan */}
-            <Route path="/kenaikan-jabatan/rekap" element={<RekapKenaikanPage />} />
-            <Route path="/kenaikan-jabatan/validasi-sk" element={<ValidasiSKKenaikanPage />} />
+            <Route path="/kenaikan-golongan/rekap" element={<RekapKenaikanPage />} />
+            <Route path="/kenaikan-golongan/validasi-sk" element={<ValidasiSKKenaikanPage />} />
 
-            {/* HRD - Pemecatan */}
-            <Route path="/pemecatan/analisis" element={<AnalisisPage />} />
-            <Route path="/pemecatan/early-notice" element={<EarlyNoticePage />} />
-            <Route path="/pemecatan/proses" element={<ProsesPemecatanPage />} />
+            
 
             <Route path="*" element={<NotFound />} />
           </Route>

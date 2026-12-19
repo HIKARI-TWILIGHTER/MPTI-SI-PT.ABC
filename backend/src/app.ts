@@ -11,16 +11,14 @@ import {
   dokumenTambahan,
   skPegawaiBaru,
   pegawai,
-  tawaranKenaikanJabatan,
-  kandidatPemecatan,
-  skPemecatan,
-  pegawaiLalu,
+  tawaranKenaikanGolongan,
+  
 } from './db/schema.ts';
 import { seedIfEmpty } from './db/seed.ts';
 import lowonganRouter from './routes/lowongan.ts';
 import pegawaiRouter from './routes/pegawai.ts';
-import kenaikanRouter from './routes/kenaikanJabatan.ts';
-import pemecatanRouter from './routes/pemecatan.ts';
+import kenaikanRouter from './routes/kenaikanGolongan.ts';
+
 
 const app: Express = express();
 const port = Number(process.env.PORT ?? 3000);
@@ -48,9 +46,7 @@ app.get('/api/bootstrap', async (_req: Request, res: Response) => {
     skPegawaiRows,
     pegawaiRows,
     tawaranKenaikanRows,
-    kandidatPemecatanRows,
-    skPemecatanRows,
-    pegawaiLaluRows,
+    
   ] = await Promise.all([
     db.select().from(calonPegawai),
     db.select().from(verifikasiCalon),
@@ -60,10 +56,8 @@ app.get('/api/bootstrap', async (_req: Request, res: Response) => {
     db.select().from(dokumenTambahan),
     db.select().from(skPegawaiBaru),
     db.select().from(pegawai),
-    db.select().from(tawaranKenaikanJabatan),
-    db.select().from(kandidatPemecatan),
-    db.select().from(skPemecatan),
-    db.select().from(pegawaiLalu),
+    db.select().from(tawaranKenaikanGolongan),
+    
   ]);
 
   res.json({
@@ -76,16 +70,14 @@ app.get('/api/bootstrap', async (_req: Request, res: Response) => {
     skPegawai: skPegawaiRows,
     pegawai: pegawaiRows,
     tawaranKenaikan: tawaranKenaikanRows,
-    kandidatPemecatan: kandidatPemecatanRows,
-    skPemecatan: skPemecatanRows,
-    pegawaiLalu: pegawaiLaluRows,
+    
   });
 });
 
 app.use('/api/lowongan', lowonganRouter);
 app.use('/api/pegawai', pegawaiRouter);
-app.use('/api/kenaikan-jabatan', kenaikanRouter);
-app.use('/api/pemecatan', pemecatanRouter);
+app.use('/api/kenaikan-golongan', kenaikanRouter);
+
 
 // Fail-safe global error handler agar server tidak crash pada error request
 app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {

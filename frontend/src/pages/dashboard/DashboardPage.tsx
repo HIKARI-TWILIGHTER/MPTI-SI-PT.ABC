@@ -18,7 +18,7 @@ export default function DashboardPage() {
     skPegawai,
     pegawai,
     tawaranKenaikan,
-    kandidatPemecatan,
+    
     tambahPegawai,
   } = useData();
 
@@ -226,26 +226,26 @@ export default function DashboardPage() {
 
         <div className="card">
           <div className="card-header">
-            <h3>Tawaran Kenaikan Jabatan Saya</h3>
+            <h3>Tawaran Kenaikan Golongan Saya</h3>
             {tawaranSaya && <StatusBadge status={tawaranSaya.status_persetujuan} />}
           </div>
           {tawaranSaya ? (
             <div>
               <table style={{ width: '100%', marginBottom: 16 }}>
                 <tbody>
-                  <tr><td style={{ fontWeight: 600, width: 200, padding: '6px 0' }}>Jabatan Sekarang</td><td>{tawaranSaya.jabatan_sekarang}</td></tr>
-                  <tr><td style={{ fontWeight: 600, padding: '6px 0' }}>Jabatan Ditawarkan</td><td><strong>{tawaranSaya.jabatan_tawaran}</strong></td></tr>
+                  <tr><td style={{ fontWeight: 600, width: 200, padding: '6px 0' }}>Golongan Sekarang</td><td>{tawaranSaya.golongan_sekarang}</td></tr>
+                  <tr><td style={{ fontWeight: 600, padding: '6px 0' }}>Golongan Ditawarkan</td><td><strong>{tawaranSaya.golongan_tawaran}</strong></td></tr>
                   <tr><td style={{ fontWeight: 600, padding: '6px 0' }}>Batas Konfirmasi</td><td>{tawaranSaya.batas_konfirmasi}</td></tr>
                   <tr><td style={{ fontWeight: 600, padding: '6px 0' }}>Tanggal Efektif</td><td>{tawaranSaya.tanggal_efektif}</td></tr>
                   <tr><td style={{ fontWeight: 600, padding: '6px 0' }}>Status Validasi SK</td><td><StatusBadge status={tawaranSaya.validasi} /></td></tr>
                 </tbody>
               </table>
-              <Link to="/kenaikan-jabatan/konfirmasi" className="btn btn-primary btn-sm">
+              <Link to="/kenaikan-golongan/konfirmasi" className="btn btn-primary btn-sm">
                 Buka Form Konfirmasi Kenaikan
               </Link>
             </div>
           ) : (
-            <p style={{ color: '#64748b' }}>Belum ada tawaran kenaikan jabatan untuk akun Anda saat ini.</p>
+            <p style={{ color: '#64748b' }}>Belum ada tawaran kenaikan golongan untuk akun Anda saat ini.</p>
           )}
         </div>
       </div>
@@ -280,10 +280,7 @@ export default function DashboardPage() {
           <div className="stat-value">{tawaranKenaikan.length}</div>
           <div className="stat-label">Tawaran Kenaikan</div>
         </div>
-        <div className="stat-card">
-          <div className="stat-value">{kandidatPemecatan.filter(k => k.keputusan_atasan === 'Akan Dipecat').length}</div>
-          <div className="stat-label">Kandidat Pemecatan</div>
-        </div>
+        
       </div>
 
       <div className="card">
@@ -295,15 +292,11 @@ export default function DashboardPage() {
             <Link to="/lowongan/verifikasi" className="btn btn-sm btn-outline">Kelola Lowongan</Link>
           </div>
           <div className="card" style={{ borderLeft: '4px solid #10b981', marginBottom: 0 }}>
-            <h4 style={{ marginBottom: 8 }}>Kenaikan Jabatan</h4>
-            <p style={{ fontSize: '0.85rem', color: '#64748b', marginBottom: 12 }}>Rekap persetujuan karyawan dan validasi SK kenaikan jabatan.</p>
-            <Link to="/kenaikan-jabatan/rekap" className="btn btn-sm btn-outline">Kelola Kenaikan</Link>
+            <h4 style={{ marginBottom: 8 }}>Kenaikan Golongan</h4>
+            <p style={{ fontSize: '0.85rem', color: '#64748b', marginBottom: 12 }}>Rekap persetujuan karyawan dan validasi SK Kenaikan Golongan.</p>
+            <Link to="/kenaikan-golongan/rekap" className="btn btn-sm btn-outline">Kelola Kenaikan</Link>
           </div>
-          <div className="card" style={{ borderLeft: '4px solid #ef4444', marginBottom: 0 }}>
-            <h4 style={{ marginBottom: 8 }}>Pemecatan</h4>
-            <p style={{ fontSize: '0.85rem', color: '#64748b', marginBottom: 12 }}>Analisis kinerja, penerbitan early notice, dan penonaktifan pegawai.</p>
-            <Link to="/pemecatan/analisis" className="btn btn-sm btn-outline">Kelola Pemecatan</Link>
-          </div>
+          
         </div>
       </div>
 
@@ -380,12 +373,12 @@ export default function DashboardPage() {
 
         <div className="table-wrapper">
           <table>
-            <thead><tr><th>No</th><th>NIP</th><th>Nama</th><th>Jabatan</th><th>Pendidikan</th><th>Tanggal Masuk</th></tr></thead>
+            <thead><tr><th>No</th><th>NIP</th><th>Nama</th><th>Jabatan</th><th>Golongan</th><th>Pendidikan</th><th>Tanggal Masuk</th></tr></thead>
             <tbody>
               {pegawai.map((p, i) => (
                 <tr key={p.nip}>
                   <td>{String(i + 1).padStart(2, '0')}</td>
-                  <td>{p.nip}</td><td>{p.nama}</td><td>{p.jabatan}</td><td>{p.pendidikan_terakhir}</td><td>{p.tanggal_masuk}</td>
+                  <td>{p.nip}</td><td>{p.nama}</td><td>{p.jabatan}</td><td>{p.golongan ?? '—'}</td><td>{p.pendidikan_terakhir}</td><td>{p.tanggal_masuk}</td>
                 </tr>
               ))}
             </tbody>

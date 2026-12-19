@@ -11,8 +11,8 @@ import type {
   HasilWawancara,
   SKPegawaiBaru,
   Pegawai,
-  TawaranKenaikanJabatan,
-  KandidatPemecatan,
+  TawaranKenaikanGolongan,
+  
 } from '../types';
 
 export const dummyCalonPegawai: CalonPegawai[] = [
@@ -60,18 +60,13 @@ export const dummyPegawai: Pegawai[] = [
   { nip: '2611004', nik: '1371010101010004', nama: 'Dewi', jenis_kelamin: 'P', tanggal_lahir: '1997-03-25', status_pernikahan: 'Belum Menikah', kk: '1371010100000004', pendidikan_terakhir: 'S2', jabatan: 'Staf Keuangan', tanggal_masuk: '2024-03-01' },
 ];
 
-export const dummyTawaranKenaikan: TawaranKenaikanJabatan[] = [
-  { nip: '2611001', jabatan_sekarang: 'Staf Keuangan', jabatan_tawaran: 'Supervisor Keuangan', batas_konfirmasi: '2026-12-15', tanggal_efektif: '2027-01-01', gaji_pokok_baru: 7500000, status_persetujuan: 'Menunggu', validasi: 'Menunggu' },
-  { nip: '2611002', jabatan_sekarang: 'Staf Umum', jabatan_tawaran: 'Supervisor Umum', batas_konfirmasi: '2026-12-15', tanggal_efektif: '2027-01-01', gaji_pokok_baru: 7000000, status_persetujuan: 'Menunggu', validasi: 'Menunggu' },
-  { nip: '2611003', jabatan_sekarang: 'Staf Gudang', jabatan_tawaran: 'Supervisor Gudang', batas_konfirmasi: '2026-12-15', tanggal_efektif: '2027-01-01', gaji_pokok_baru: 6800000, status_persetujuan: 'Setuju', validasi: 'Menunggu' },
+export const dummyTawaranKenaikan: TawaranKenaikanGolongan[] = [
+  { nip: '2611001', golongan_sekarang: 'II/A', golongan_tawaran: 'II/B', batas_konfirmasi: '2026-12-15', tanggal_efektif: '2027-01-01', gaji_pokok_baru: 7500000, status_persetujuan: 'Menunggu', validasi: 'Menunggu' },
+  { nip: '2611002', golongan_sekarang: 'II/A', golongan_tawaran: 'II/B', batas_konfirmasi: '2026-12-15', tanggal_efektif: '2027-01-01', gaji_pokok_baru: 7000000, status_persetujuan: 'Menunggu', validasi: 'Menunggu' },
+  { nip: '2611003', golongan_sekarang: 'II/A', golongan_tawaran: 'II/B', batas_konfirmasi: '2026-12-15', tanggal_efektif: '2027-01-01', gaji_pokok_baru: 6800000, status_persetujuan: 'Setuju', validasi: 'Menunggu' },
 ];
 
-export const dummyKandidatPemecatan: KandidatPemecatan[] = [
-  { nip: '2611001', skor_kinerja: 45, bulan_di_bawah: 3, catatan: 'Kinerja terus menurun selama 3 bulan berturut-turut', keputusan_atasan: 'Akan Dipecat' },
-  { nip: '2611002', skor_kinerja: 52, bulan_di_bawah: 2, catatan: 'Perlu perbaikan kinerja', keputusan_atasan: 'Peringatan' },
-  { nip: '2611003', skor_kinerja: 78, bulan_di_bawah: 0, catatan: 'Kinerja baik', keputusan_atasan: 'Aman' },
-  { nip: '2611004', skor_kinerja: 81, bulan_di_bawah: 0, catatan: 'Kinerja sangat baik', keputusan_atasan: 'Aman' },
-];
+
 
 // Helper: cari nama pegawai dari NIP
 export function getNamaPegawai(nip: string): string {

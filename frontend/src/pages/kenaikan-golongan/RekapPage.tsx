@@ -16,7 +16,7 @@ export default function RekapKenaikanPage() {
 
   return (
     <div>
-      <PageHeader title="Rekap Pegawai Naik Jabatan" breadcrumb={['Kenaikan Jabatan', 'Rekap']} />
+      <PageHeader title="Rekap Pegawai Naik Golongan" breadcrumb={['Kenaikan Golongan', 'Rekap']} />
       {saved && <div className="alert alert-success">Rekap berhasil disimpan dan dikirim ke Petinggi Perusahaan.</div>}
       <div className="card">
         <div className="card-header"><h3>PT. ABC | Sistem Informasi Personalia | HRD</h3></div>
@@ -38,15 +38,15 @@ export default function RekapKenaikanPage() {
           </div>
         </div>
         <div className="table-wrapper"><table>
-          <thead><tr><th>No</th><th>ID Karyawan</th><th>Nama</th><th>Jabatan Lama</th><th>Jabatan Baru</th><th>Tgl Efektif</th><th>Status</th><th>Pilih</th></tr></thead>
+          <thead><tr><th>No</th><th>ID Karyawan</th><th>Nama</th><th>Golongan Lama</th><th>Golongan Baru</th><th>Tgl Efektif</th><th>Status</th><th>Pilih</th></tr></thead>
           <tbody>
             {filtered.map((t, i) => (
               <tr key={t.nip}>
                 <td>{String(i + 1).padStart(2, '0')}</td>
                 <td>{t.nip}</td>
                 <td>{getNamaPegawai(t.nip)}</td>
-                <td>{t.jabatan_sekarang}</td>
-                <td>{t.jabatan_tawaran}</td>
+                <td>{t.golongan_sekarang}</td>
+                <td>{t.golongan_tawaran}</td>
                 <td>{t.tanggal_efektif}</td>
                 <td><StatusBadge status={t.status_persetujuan} /></td>
                 <td><input type="checkbox" checked={selected.includes(t.nip)} onChange={() => toggleSelect(t.nip)} /></td>

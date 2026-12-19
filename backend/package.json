@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
+    "db:seed:demo": "node src/db/seed-demo-pegawai.ts",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {

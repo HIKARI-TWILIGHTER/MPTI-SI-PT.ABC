@@ -1,7 +1,7 @@
 import { Router, type Request, type Response } from 'express';
 import { eq } from 'drizzle-orm';
 import { db } from '../db/index.ts';
-import { pegawai, pegawaiLalu } from '../db/schema.ts';
+import { pegawai } from '../db/schema.ts';
 
 const router = Router();
 
@@ -37,25 +37,6 @@ router.post('/', async (req: Request, res: Response) => {
   res.status(201).json({ ok: true, nip });
 });
 
-router.delete('/:nip', async (req: Request, res: Response) => {
-  const nip = String(req.params.nip);
-  const alasan = typeof req.body?.alasan === 'string' ? req.body.alasan : 'Diberhentikan';
 
-  const [target] = await db.select().from(pegawai).where(eq(pegawai.nip, nip));
-  if (target) {
-    await db.insert(pegawaiLalu).values({
-      nip: target.nip,
-      nik: target.nik,
-      nama: target.nama,
-      tanggal_masuk: target.tanggal_masuk,
-      jabatan_terakhir: target.jabatan,
-      alasan_pemecatan: alasan,
-      tanggal_pemecatan: new Date().toISOString().slice(0, 10),
-    }).onConflictDoNothing();
-    await db.delete(pegawai).where(eq(pegawai.nip, nip));
-  }
-
-  res.json({ ok: true });
-});
 
 export default router;

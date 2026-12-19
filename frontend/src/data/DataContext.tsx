@@ -14,10 +14,8 @@ import type {
   DokumenTambahan,
   SKPegawaiBaru,
   Pegawai,
-  TawaranKenaikanJabatan,
-  KandidatPemecatan,
-  SKPemecatan,
-  PegawaiLalu,
+  TawaranKenaikanGolongan,
+  
 } from '../types';
 import {
   dummyCalonPegawai,
@@ -28,7 +26,7 @@ import {
   dummySKPegawai,
   dummyPegawai,
   dummyTawaranKenaikan,
-  dummyKandidatPemecatan,
+  
 } from '../data/mockData';
 
 const API_BASE = import.meta.env.VITE_API_URL ?? '';
@@ -50,10 +48,8 @@ interface DataContextType {
   dokumenTambahan: DokumenTambahan[];
   skPegawai: SKPegawaiBaru[];
   pegawai: Pegawai[];
-  tawaranKenaikan: TawaranKenaikanJabatan[];
-  kandidatPemecatan: KandidatPemecatan[];
-  skPemecatan: SKPemecatan[];
-  pegawaiLalu: PegawaiLalu[];
+  tawaranKenaikan: TawaranKenaikanGolongan[];
+  
 
   // Actions - Lowongan
   tambahCalonPegawai: (calon: CalonPegawai) => void;
@@ -67,14 +63,10 @@ interface DataContextType {
 
   // Actions - Pegawai
   tambahPegawai: (p: Pegawai) => void;
-  hapusPegawai: (nip: string, alasan?: string) => void;
+  
 
   // Actions - Kenaikan
-  updateTawaranKenaikan: (data: TawaranKenaikanJabatan[]) => void;
-
-  // Actions - Pemecatan
-  updateKandidatPemecatan: (data: KandidatPemecatan[]) => void;
-  tambahSKPemecatan: (sk: SKPemecatan) => void;
+    updateTawaranKenaikan: (nip: string, perubahan: Partial<Pick<TawaranKenaikanGolongan, 'status_persetujuan' | 'alasan_persetujuan' | 'validasi' | 'catatan_validasi'>>) => Promise<boolean>;
 
   // Helpers
   getNamaCalon: (nik: string) => string;
@@ -94,14 +86,13 @@ export function useData(): DataContextType {
       backendOnline: false,
       calonPegawai: [], verifikasi: [], hasilUjian: [], sesiWawancara: [],
       hasilWawancara: [], dokumenTambahan: [], skPegawai: [], pegawai: [],
-      tawaranKenaikan: [], kandidatPemecatan: [], skPemecatan: [], pegawaiLalu: [],
+      tawaranKenaikan: [],
       tambahCalonPegawai: () => {}, updateVerifikasi: () => {},
       tambahHasilUjian: () => {}, updateHasilUjian: () => {},
       tambahSesiWawancara: () => {}, updateHasilWawancara: () => {},
       tambahDokumenTambahan: () => {}, updateSKPegawai: () => {},
-      tambahPegawai: () => {}, hapusPegawai: () => {},
-      updateTawaranKenaikan: () => {}, updateKandidatPemecatan: () => {},
-      tambahSKPemecatan: () => {},
+            tambahPegawai: () => {},
+      updateTawaranKenaikan: async () => false,
       getNamaCalon: () => 'N/A', getNamaPegawai: () => 'N/A',
       getJabatanPegawai: () => 'N/A', getCalonByNik: () => undefined,
     };
@@ -120,10 +111,8 @@ export function DataProvider({ children }: { children: ReactNode }) {
   const [dokumenTambahan, setDokumenTambahan] = useState<DokumenTambahan[]>([]);
   const [skPegawai, setSKPegawai] = useState<SKPegawaiBaru[]>(dummySKPegawai);
   const [pegawai, setPegawai] = useState<Pegawai[]>(dummyPegawai);
-  const [tawaranKenaikan, setTawaranKenaikan] = useState<TawaranKenaikanJabatan[]>(dummyTawaranKenaikan);
-  const [kandidatPemecatan, setKandidatPemecatan] = useState<KandidatPemecatan[]>(dummyKandidatPemecatan);
-  const [skPemecatan, setSKPemecatan] = useState<SKPemecatan[]>([]);
-  const [pegawaiLalu, setPegawaiLalu] = useState<PegawaiLalu[]>([]);
+  const [tawaranKenaikan, setTawaranKenaikan] = useState<TawaranKenaikanGolongan[]>(dummyTawaranKenaikan);
+  
 
   const syncApi = async (path: string, options?: RequestInit) => {
     try {
@@ -158,9 +147,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
         if (Array.isArray(data.skPegawai)) setSKPegawai(data.skPegawai);
         if (Array.isArray(data.pegawai)) setPegawai(data.pegawai);
         if (Array.isArray(data.tawaranKenaikan)) setTawaranKenaikan(data.tawaranKenaikan);
-        if (Array.isArray(data.kandidatPemecatan)) setKandidatPemecatan(data.kandidatPemecatan);
-        if (Array.isArray(data.skPemecatan)) setSKPemecatan(data.skPemecatan);
-        if (Array.isArray(data.pegawaiLalu)) setPegawaiLalu(data.pegawaiLalu);
+        
         setBackendOnline(true);
       } catch {
         if (active) setBackendOnline(false);
@@ -286,81 +273,19 @@ export function DataProvider({ children }: { children: ReactNode }) {
     });
   };
 
-  const hapusPegawai = (nip: string, alasan = 'Keputusan rapat petinggi') => {
-    const target = pegawai.find(p => p.nip === nip);
-    setPegawai(prev => prev.filter(p => p.nip !== nip));
-    if (target) {
-      setPegawaiLalu(prev => [
-        ...prev,
-        {
-          nip: target.nip,
-          nik: target.nik,
-          nama: target.nama,
-          tanggal_masuk: target.tanggal_masuk,
-          jabatan_terakhir: target.jabatan,
-          alasan_pemecatan: alasan,
-          tanggal_pemecatan: new Date().toISOString().slice(0, 10),
-        },
-      ]);
-    }
-    void syncApi(`/api/pemecatan/proses/${encodeURIComponent(nip)}`, {
-      method: 'POST',
-      body: JSON.stringify({ alasan }),
+    const updateTawaranKenaikan: DataContextType['updateTawaranKenaikan'] = async (nip, perubahan) => {
+    const response = await syncApi(`/api/kenaikan-golongan/${encodeURIComponent(nip)}`, {
+      method: 'PATCH',
+      body: JSON.stringify(perubahan),
     });
-  };
-
-  const updateTawaranKenaikan = (nextData: TawaranKenaikanJabatan[]) => {
-    const prevMap = new Map(tawaranKenaikan.map(t => [t.nip, t]));
-    setTawaranKenaikan(nextData);
-    for (const item of nextData) {
-      const prev = prevMap.get(item.nip);
-      if (
-        !prev ||
-        prev.status_persetujuan !== item.status_persetujuan ||
-        prev.alasan_persetujuan !== item.alasan_persetujuan ||
-        prev.validasi !== item.validasi ||
-        prev.catatan_validasi !== item.catatan_validasi
-      ) {
-        if (item.validasi === 'Valid') {
-          setPegawai(curr =>
-            curr.map(p => (p.nip === item.nip ? { ...p, jabatan: item.jabatan_tawaran } : p))
-          );
-        }
-        void syncApi(`/api/kenaikan-jabatan/${encodeURIComponent(item.nip)}`, {
-          method: 'PATCH',
-          body: JSON.stringify({
-            status_persetujuan: item.status_persetujuan,
-            alasan_persetujuan: item.alasan_persetujuan ?? null,
-            validasi: item.validasi,
-            catatan_validasi: item.catatan_validasi ?? null,
-          }),
-        });
-      }
+    if (!response) return false;
+    const { tawaran }: { tawaran?: TawaranKenaikanGolongan } = await response.json().catch(() => ({}));
+    if (!tawaran) return false;
+    setTawaranKenaikan(prev => prev.map(t => t.nip === nip ? tawaran : t));
+    if (tawaran.validasi === 'Valid') {
+      setPegawai(prev => prev.map(p => p.nip === nip ? { ...p, golongan: tawaran.golongan_tawaran } : p));
     }
-  };
-
-  const updateKandidatPemecatan = (nextData: KandidatPemecatan[]) => {
-    const prevMap = new Map(kandidatPemecatan.map(k => [k.nip, k.keputusan_atasan]));
-    setKandidatPemecatan(nextData);
-    for (const item of nextData) {
-      if (prevMap.get(item.nip) !== item.keputusan_atasan) {
-        void syncApi(`/api/pemecatan/kandidat/${encodeURIComponent(item.nip)}`, {
-          method: 'PATCH',
-          body: JSON.stringify({
-            keputusan_atasan: item.keputusan_atasan,
-            catatan: item.catatan,
-          }),
-        });
-      }
-    }
-  };
-
-  const tambahSKPemecatan = (sk: SKPemecatan) => {
-    setSKPemecatan(prev => [...prev, sk]);
-    void syncApi('/api/pemecatan/early-notice', {
-      method: 'POST',
-      body: JSON.stringify(sk),
-    });
+    return true;
   };
 
   // === Helpers ===
@@ -374,13 +299,12 @@ export function DataProvider({ children }: { children: ReactNode }) {
     backendOnline,
     calonPegawai, verifikasi, hasilUjian, sesiWawancara,
     hasilWawancara, dokumenTambahan, skPegawai, pegawai,
-    tawaranKenaikan, kandidatPemecatan, skPemecatan, pegawaiLalu,
+    tawaranKenaikan,
     tambahCalonPegawai, updateVerifikasi,
     tambahHasilUjian, updateHasilUjian,
     tambahSesiWawancara, updateHasilWawancara,
     tambahDokumenTambahan, updateSKPegawai,
-    tambahPegawai, hapusPegawai,
-    updateTawaranKenaikan, updateKandidatPemecatan, tambahSKPemecatan,
+        tambahPegawai, updateTawaranKenaikan,
     getNamaCalon, getNamaPegawai, getJabatanPegawai, getCalonByNik,
   };
 

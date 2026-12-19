@@ -113,7 +113,8 @@ export async function initDatabase(): Promise<void> {
       pendidikan_terakhir TEXT NOT NULL,
       jabatan TEXT NOT NULL,
       tanggal_masuk TEXT NOT NULL,
-      password TEXT
+            password TEXT,
+      golongan TEXT
     );
 
     CREATE TABLE IF NOT EXISTS lampiran_pegawai (
@@ -123,10 +124,10 @@ export async function initDatabase(): Promise<void> {
       unggah_ijazah TEXT
     );
 
-    CREATE TABLE IF NOT EXISTS tawaran_kenaikan_jabatan (
+    CREATE TABLE IF NOT EXISTS tawaran_kenaikan_golongan (
       nip TEXT PRIMARY KEY REFERENCES pegawai(nip) ON DELETE CASCADE,
-      jabatan_sekarang TEXT NOT NULL,
-      jabatan_tawaran TEXT NOT NULL,
+            golongan_sekarang TEXT NOT NULL,
+      golongan_tawaran TEXT NOT NULL,
       batas_konfirmasi TEXT NOT NULL,
       tanggal_efektif TEXT NOT NULL,
       gaji_pokok_baru INTEGER,
@@ -136,31 +137,36 @@ export async function initDatabase(): Promise<void> {
       catatan_validasi TEXT
     );
 
-    CREATE TABLE IF NOT EXISTS kandidat_pemecatan (
-      nip TEXT PRIMARY KEY REFERENCES pegawai(nip) ON DELETE CASCADE,
-      skor_kinerja INTEGER NOT NULL,
-      bulan_di_bawah INTEGER NOT NULL,
-      catatan TEXT NOT NULL,
-      keputusan_atasan TEXT NOT NULL
-    );
-
-    CREATE TABLE IF NOT EXISTS sk_pemecatan (
-      id_sk TEXT PRIMARY KEY,
-      nip TEXT NOT NULL,
-      tanggal_dibuat TEXT NOT NULL,
-      tanggal_efektif TEXT NOT NULL,
-      tenggat_tanggapan TEXT NOT NULL,
-      alasan TEXT NOT NULL
-    );
-
-    CREATE TABLE IF NOT EXISTS pegawai_lalu (
-      nip TEXT PRIMARY KEY,
-      nik TEXT NOT NULL,
-      nama TEXT NOT NULL,
-      tanggal_masuk TEXT NOT NULL,
-      jabatan_terakhir TEXT NOT NULL,
-      alasan_pemecatan TEXT NOT NULL,
-      tanggal_pemecatan TEXT NOT NULL
-    );
   `);
+
+  // Upgrade database lokal lama tanpa menghapus arsip atau mengubah jabatan.
+  await db.transaction(async (tx) => {
+    const { sql } = await import('drizzle-orm');
+    const columns = await tx.all<{ name: string }>(sql`PRAGMA table_info(pegawai)`);
+    if (columns.some(({ name }) => name === 'golongan')) return;
+    await tx.run(sql`ALTER TABLE pegawai ADD COLUMN golongan TEXT`);
+
+    const tabelLama = await tx.all(sql`SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'tawaran_kenaikan_jabatan'`);
+    if (!tabelLama.length) return;
+    // Hanya konversi tawaran contoh yang dikenal; jabatan lain tidak dipetakan ke golongan.
+    await tx.run(sql`
+      INSERT INTO tawaran_kenaikan_golongan (
+        nip, golongan_sekarang, golongan_tawaran, batas_konfirmasi,
+        tanggal_efektif, gaji_pokok_baru, status_persetujuan
+      )
+      SELECT lama.nip, 'II/A', 'II/B', batas_konfirmasi,
+        tanggal_efektif, gaji_pokok_baru, status_persetujuan
+      FROM tawaran_kenaikan_jabatan lama JOIN pegawai p ON p.nip = lama.nip
+      WHERE (lama.nip, jabatan_sekarang, jabatan_tawaran) IN (
+        ('2611001', 'Staf Keuangan', 'Supervisor Keuangan'),
+        ('2611002', 'Staf Umum', 'Supervisor Umum'),
+        ('2611003', 'Staf Gudang', 'Supervisor Gudang')
+      )
+      ON CONFLICT(nip) DO NOTHING
+    `);
+    await tx.run(sql`
+      UPDATE pegawai SET golongan = 'II/A'
+      WHERE nip IN (SELECT nip FROM tawaran_kenaikan_golongan WHERE golongan_sekarang = 'II/A')
+    `);
+  });
 }

@@ -110,6 +110,12 @@ select.form-control { appearance: auto; }
 .surat-sign { text-align: center; }
 .surat-sign .sign-line { margin-top: 60px; border-top: 1px solid var(--text); padding-top: 4px; }
 
+@media print {
+  body:has(.sk-kenaikan-cetak) *:not(.sk-kenaikan-cetak, .sk-kenaikan-cetak *):not(:has(.sk-kenaikan-cetak)) { display: none !important; }
+  body:has(.sk-kenaikan-cetak) .main-content { margin: 0; padding: 0; }
+  body:has(.sk-kenaikan-cetak) .card { margin: 0 !important; padding: 0; border: 0; box-shadow: none; }
+}
+
 @media (max-width: 768px) {
   .sidebar { display: none; }
   .main-content { margin-left: 0; }

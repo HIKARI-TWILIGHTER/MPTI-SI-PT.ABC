@@ -103,6 +103,7 @@ export interface Pegawai {
   jabatan: string;
   tanggal_masuk: string;
   password?: string;
+  golongan?: string | null;
 }
 
 export interface LampiranPegawai {
@@ -112,49 +113,22 @@ export interface LampiranPegawai {
   unggah_ijazah?: string;
 }
 
-// === KENAIKAN JABATAN ===
+// === KENAIKAN GOLONGAN ===
 
-export interface TawaranKenaikanJabatan {
+export interface TawaranKenaikanGolongan {
   nip: string;
-  jabatan_sekarang: string;
-  jabatan_tawaran: string;
+    golongan_sekarang: string;
+  golongan_tawaran: string;
   batas_konfirmasi: string;
   tanggal_efektif: string;
-  gaji_pokok_baru?: number;
+  gaji_pokok_baru?: number | null;
   status_persetujuan: 'Menunggu' | 'Setuju' | 'Tidak Setuju';
-  alasan_persetujuan?: string;
+  alasan_persetujuan?: string | null;
   validasi: 'Menunggu' | 'Valid' | 'Tidak Valid';
-  catatan_validasi?: string;
+  catatan_validasi?: string | null;
 }
 
-// === PEMECATAN ===
 
-export interface KandidatPemecatan {
-  nip: string;
-  skor_kinerja: number;
-  bulan_di_bawah: number;
-  catatan: string;
-  keputusan_atasan: 'Akan Dipecat' | 'Peringatan' | 'Aman';
-}
-
-export interface SKPemecatan {
-  id_sk: string;
-  nip: string;
-  tanggal_dibuat: string;
-  tanggal_efektif: string;
-  tenggat_tanggapan: string;
-  alasan: string;
-}
-
-export interface PegawaiLalu {
-  nip: string;
-  nik: string;
-  nama: string;
-  tanggal_masuk: string;
-  jabatan_terakhir: string;
-  alasan_pemecatan: string;
-  tanggal_pemecatan: string;
-}
 
 // === UI HELPER TYPES ===
 

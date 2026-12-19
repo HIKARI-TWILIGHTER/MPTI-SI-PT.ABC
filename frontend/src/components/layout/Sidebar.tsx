@@ -59,8 +59,8 @@ export default function Sidebar({ role, onRoleChange }: Props) {
         {/* === MENU KARYAWAN / PEGAWAI === */}
         {role === 'karyawan' && (
           <>
-            <div className="nav-section">Kenaikan Jabatan</div>
-            <NavLink to="/kenaikan-jabatan/konfirmasi" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
+            <div className="nav-section">Kenaikan Golongan</div>
+            <NavLink to="/kenaikan-golongan/konfirmasi" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
               <span className="icon">1</span> Konfirmasi Kenaikan
             </NavLink>
           </>
@@ -86,24 +86,15 @@ export default function Sidebar({ role, onRoleChange }: Props) {
               <span className="icon">5</span> Validasi SK Pegawai
             </NavLink>
 
-            <div className="nav-section">Kenaikan Jabatan</div>
-            <NavLink to="/kenaikan-jabatan/rekap" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
+            <div className="nav-section">Kenaikan Golongan</div>
+            <NavLink to="/kenaikan-golongan/rekap" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
               <span className="icon">1</span> Rekap Kenaikan
             </NavLink>
-            <NavLink to="/kenaikan-jabatan/validasi-sk" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
+            <NavLink to="/kenaikan-golongan/validasi-sk" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
               <span className="icon">2</span> Validasi SK Kenaikan
             </NavLink>
 
-            <div className="nav-section">Pemecatan</div>
-            <NavLink to="/pemecatan/analisis" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
-              <span className="icon">1</span> Analisis Pegawai
-            </NavLink>
-            <NavLink to="/pemecatan/early-notice" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
-              <span className="icon">2</span> Early Notice
-            </NavLink>
-            <NavLink to="/pemecatan/proses" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
-              <span className="icon">3</span> Proses Pemecatan
-            </NavLink>
+            
           </>
         )}
       </nav>

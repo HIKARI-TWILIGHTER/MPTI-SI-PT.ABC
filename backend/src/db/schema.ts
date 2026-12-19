@@ -129,6 +129,7 @@ export const pegawai = sqliteTable('pegawai', {
   jabatan: text('jabatan').notNull(),
   tanggal_masuk: text('tanggal_masuk').notNull(),
   password: text('password'),
+  golongan: text('golongan'),
 });
 
 export const lampiranPegawai = sqliteTable('lampiran_pegawai', {
@@ -140,14 +141,14 @@ export const lampiranPegawai = sqliteTable('lampiran_pegawai', {
   unggah_ijazah: text('unggah_ijazah'),
 });
 
-// === 3. KENAIKAN JABATAN ===
+// === 3. KENAIKAN GOLONGAN ===
 
-export const tawaranKenaikanJabatan = sqliteTable('tawaran_kenaikan_jabatan', {
+export const tawaranKenaikanGolongan = sqliteTable('tawaran_kenaikan_golongan', {
   nip: text('nip')
     .primaryKey()
     .references(() => pegawai.nip, { onDelete: 'cascade' }),
-  jabatan_sekarang: text('jabatan_sekarang').notNull(),
-  jabatan_tawaran: text('jabatan_tawaran').notNull(),
+    golongan_sekarang: text('golongan_sekarang').notNull(),
+  golongan_tawaran: text('golongan_tawaran').notNull(),
   batas_konfirmasi: text('batas_konfirmasi').notNull(),
   tanggal_efektif: text('tanggal_efektif').notNull(),
   gaji_pokok_baru: integer('gaji_pokok_baru'),
@@ -157,33 +158,4 @@ export const tawaranKenaikanJabatan = sqliteTable('tawaran_kenaikan_jabatan', {
   catatan_validasi: text('catatan_validasi'),
 });
 
-// === 4. PEMECATAN ===
 
-export const kandidatPemecatan = sqliteTable('kandidat_pemecatan', {
-  nip: text('nip')
-    .primaryKey()
-    .references(() => pegawai.nip, { onDelete: 'cascade' }),
-  skor_kinerja: integer('skor_kinerja').notNull(),
-  bulan_di_bawah: integer('bulan_di_bawah').notNull(),
-  catatan: text('catatan').notNull(),
-  keputusan_atasan: text('keputusan_atasan').notNull(),
-});
-
-export const skPemecatan = sqliteTable('sk_pemecatan', {
-  id_sk: text('id_sk').primaryKey(),
-  nip: text('nip').notNull(),
-  tanggal_dibuat: text('tanggal_dibuat').notNull(),
-  tanggal_efektif: text('tanggal_efektif').notNull(),
-  tenggat_tanggapan: text('tenggat_tanggapan').notNull(),
-  alasan: text('alasan').notNull(),
-});
-
-export const pegawaiLalu = sqliteTable('pegawai_lalu', {
-  nip: text('nip').primaryKey(),
-  nik: text('nik').notNull(),
-  nama: text('nama').notNull(),
-  tanggal_masuk: text('tanggal_masuk').notNull(),
-  jabatan_terakhir: text('jabatan_terakhir').notNull(),
-  alasan_pemecatan: text('alasan_pemecatan').notNull(),
-  tanggal_pemecatan: text('tanggal_pemecatan').notNull(),
-});
